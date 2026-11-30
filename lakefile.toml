@@ -1,0 +1,22 @@
+name = "odlyzko_discriminant"
+defaultTargets = ["Odlyzko"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+# Pins copied from AxiomMath/erh-totally-real (lakefile.toml / lake-manifest.json at c578e9b):
+# Lean 4.36.0, Mathlib fc4f59e5, DedekindZetaZeroFree 15f9d0d3.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "dedekind_zeta"
+git = "https://github.com/AxiomMath/DedekindZetaZeroFree"
+rev = "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4"
+
+[[lean_lib]]
+name = "Odlyzko"

@@ -1,0 +1,83 @@
+odlyzko-discriminant: Odlyzko-Serre GRH lower bounds for discriminants of number fields, in Lean 4
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party code, with changes, in two files. Every other file is the work of
+Touko Ursin.
+
+1. Odlyzko/Upstream.lean
+
+   Namespace `New` of this file (from `open scoped NumberField Classical` to
+   `entireRayHeckeL_eq_of_isEntireRayHeckeL`) is copied from the file
+   lean/Lib/Analytic/HeckeHalfPlane.lean of AxiomMath/erh-totally-real
+   (https://github.com/AxiomMath/erh-totally-real), commit
+   c578e9b1b80b7d649bde82eb8f0ff02d176ae301 (2026-11-29), licensed under the Apache License,
+   Version 2.0. The statements of the two axioms in namespace `LiteratureERH` are the statements of
+   the theorems `totallyReal_poleRemovedZeta` and `cm_poleRemovedZeta` in main.lean of the same
+   commit.
+
+   Changes made by Touko Ursin on 2026-11-29: the `module` line and the imports
+   are replaced by `import Mathlib` and one DedekindZetaZeroFree import; the module docstring is
+   replaced; the modifiers `public` and `@[expose] public` are removed from 9 declarations;
+   everything after `entireRayHeckeL_eq_of_isEntireRayHeckeL` is left out; the two theorems of
+   main.lean are declared as axioms, without their proofs. On 2026-11-30 a header stating this was
+   added.
+
+   The NOTICE file of erh-totally-real at that commit is reproduced here unchanged, between the two
+   rules. The files it names (README.md, ATTRIBUTION.md, src/Statements.lean, src/Main.lean,
+   lakefile.toml) are files of the upstream repositories, not of this one.
+
+------------------------------------------------------------------------------------------------------------------------
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+------------------------------------------------------------------------------------------------------------------------
+
+2. Odlyzko/Sanity.lean
+
+   The private lemmas `san_zetaGammaReciprocal_differentiable`, `san_zetaGammaReciprocal_zero` and
+   `san_zetaGammaReciprocal_mul_factor` are adapted from the theorems
+   `zetaGammaReciprocal_differentiable`, `zetaGammaReciprocal_zero` and
+   `zetaGammaReciprocal_mul_factor` in the file
+   DedekindZetaZeroFree/LFunctions/Dedekind/ReciprocalGammaFactor.lean of
+   AxiomMath/DedekindZetaZeroFree (https://github.com/AxiomMath/DedekindZetaZeroFree), commit
+   15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4 (2026-11-25), licensed under the Apache License,
+   Version 2.0. A few of their proof lines also occur in
+   DedekindZetaZeroFree/LFunctions/Hecke/ParityReciprocalGammaFactors.lean of the same commit.
+
+   Changes made by Touko Ursin on 2026-11-29: the lemmas are restated as private
+   lemmas with fully qualified names, the hypothesis of the third is weakened from `1 < s.re` to
+   `0 < s.re`, and the proofs are adjusted to that. On 2026-11-30 a header stating this was added.
+
+   DedekindZetaZeroFree has no NOTICE file at that commit, and the two source files carry no
+   copyright header. Its README.md says: "The investigators, Dean Cureton and Jesse Thorner,
+   directed the research and made the mathematical judgments. AxiomProver generated the proofs and
+   Lean formalization. The work was developed at Axiom Math." It also says that DedekindZetaZeroFree
+   includes code adapted from Tau Ceti (https://github.com/TauCetiProject/TauCeti),
+   LeanPool/lean-pool (https://github.com/LeanPool/lean-pool) and openai/math
+   (https://github.com/openai/math).
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4), Mathlib
+(https://github.com/leanprover-community/mathlib4), DedekindZetaZeroFree
+(https://github.com/AxiomMath/DedekindZetaZeroFree, with FiniteAbelianGlobalReciprocityv2 vendored
+inside it) and Tau Ceti (https://github.com/TauCetiProject/TauCeti), all under the Apache License,
+Version 2.0, and Mathlib's dependencies. The build tool fetches them from their public repositories
+at the revisions pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph,
+LeanSearchClient and plausible under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli)
+under the MIT License (Copyright (c) 2021 mhuisi).
